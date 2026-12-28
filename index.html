@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Digital Learning Hub</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<nav>
+  <h2>🎓 Learning Hub</h2>
+  <a class="active" data-p="home">Home</a>
+  <a data-p="btech">BTech Subjects</a>
+  <a data-p="mbbs">MBBS Subjects</a>
+  <a data-p="prog">Programming</a>
+  <a data-p="quiz">Knowledge Quiz</a>
+  <a data-p="games">Brain Games</a>
+  <a data-p="blog">My Blog</a>
+</nav>
+
+<main>
+<div class="top">
+  <input id="search" placeholder="🔍 Search subjects, topics, languages...">
+  <button id="themeBtn">☀️ Light</button>
+</div>
+
+<section id="results">
+  <h1>Search Results</h1>
+  <div class="grid" id="resGrid"></div>
+</section>
+
+<section id="home" class="active">
+  <h1>Digital Learning Hub</h1>
+  <div class="grid">
+    <div class="card"><p>Quiz score</p><div class="stat" id="hScore">0</div></div>
+    <div class="card"><p>Quizzes answered</p><div class="stat" id="hAns">0</div></div>
+    <div class="card"><p>Best puzzle (moves)</p><div class="stat" id="hPuz">-</div></div>
+    <div class="card"><p>Best memory game (moves)</p><div class="stat" id="hMem">-</div></div>
+  </div>
+  <h2 class="sub">Explore</h2>
+  <div class="grid">
+    <div class="card clickable" onclick="go('btech')"><h3>BTech Subjects</h3><p>CSE / IT, ECE, EEE, Mechanical, Civil.</p></div>
+    <div class="card clickable" onclick="go('mbbs')"><h3>MBBS Subjects</h3><p>Anatomy to General Surgery.</p></div>
+    <div class="card clickable" onclick="go('prog')"><h3>Programming</h3><p>HTML to Node.js learning areas.</p></div>
+    <div class="card clickable" onclick="go('quiz')"><h3>Knowledge Quizzes</h3><p>Pick a category and test yourself.</p></div>
+    <div class="card clickable" onclick="go('games')"><h3>Brain Games</h3><p>Sliding puzzle and memory match.</p></div>
+  </div>
+</section>
+
+<section id="btech"><h1>BTech Subjects</h1><div class="grid" id="btGrid"></div></section>
+<section id="mbbs"><h1>MBBS Subjects</h1><div class="grid" id="mbGrid"></div></section>
+
+<section id="prog">
+  <h1>Programming Languages</h1>
+  <table id="progTable"><tr><th>Language / technology</th><th>Learning area</th></tr></table>
+</section>
+
+<section id="quiz">
+  <h1>Knowledge Quiz</h1>
+  <div class="card">
+    <select id="cat" onchange="startQuiz()"></select>
+    <div class="bar"><div id="qbar"></div></div>
+    <p id="qcount"></p>
+    <h3 id="q" style="margin:10px 0"></h3>
+    <div id="opts"></div>
+    <p id="explain" style="margin:8px 0"></p>
+    <p>Score: <b id="score">0</b> / <span id="total">0</span></p>
+    <button onclick="nextQ()">Next question</button>
+    <button onclick="resetScore()">Reset score</button>
+  </div>
+</section>
+
+<section id="games">
+  <h1>Brain Games and Puzzles</h1>
+  <div class="grid">
+    <div class="card">
+      <h3>Number Sliding Puzzle</h3>
+      <div id="puzzle"></div>
+      <p>Moves: <b id="moves">0</b> <span id="win"></span></p>
+      <p>Best: <b id="best">-</b></p>
+      <button onclick="shuffle()">Shuffle</button>
+    </div>
+    <div class="card">
+      <h3>Memory Match</h3>
+      <div id="mem"></div>
+      <p>Moves: <b id="mmoves">0</b> <span id="mwin"></span></p>
+      <p>Best: <b id="mbest">-</b></p>
+      <button onclick="initMem()">New game</button>
+    </div>
+  </div>
+</section>
+
+<section id="blog">
+  <h1>My Blog</h1>
+  <div class="card" style="margin-bottom:16px">
+    <input id="title" placeholder="Post title">
+    <textarea id="body" rows="4" placeholder="Write your post..."></textarea>
+    <button onclick="addPost()">Publish</button>
+  </div>
+  <div id="posts"></div>
+</section>
+</main>
+
+<div id="modal" onclick="if(event.target===this)this.style.display='none'">
+  <div class="card">
+    <span class="tag" id="mTag"></span>
+    <h3 id="mTitle"></h3>
+    <p id="mDesc"></p>
+    <ul id="mTopics"></ul>
+    <button onclick="document.getElementById('modal').style.display='none'">Close</button>
+  </div>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
